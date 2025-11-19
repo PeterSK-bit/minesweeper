@@ -30,4 +30,24 @@ class Cell {
 
         this.neighbouringMines = count;
     }
+
+    public void setIsMine(boolean state) {
+        this.isMine = state;
+    }
+
+    public boolean isMine() {
+        return this.isMine;
+    }
+
+    public int getNeighbouringMines() {
+        return this.neighbouringMines;
+    }
+
+    public boolean isFlagged() {
+        return this.isFlagged;
+    }
+
+    public boolean isRevealed() {
+        return this.isRevealed;
+    }
 }
