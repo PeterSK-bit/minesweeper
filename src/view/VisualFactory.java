@@ -1,7 +1,9 @@
 package  view;
 
+import fri.shapesge.FontStyle;
 import fri.shapesge.Rectangle;
 import fri.shapesge.Circle;
+import fri.shapesge.TextBlock;
 import java.util.ArrayList;
 
 import java.util.List;
@@ -89,6 +91,23 @@ public class VisualFactory {
         }
 
         List<Object> shape = new ArrayList<Object>();
+
+        Rectangle bg = new Rectangle(x, y);
+        bg.changeColor("#b3aaaa");
+        bg.changeSize(size, size);
+        shape.add(bg);
+
+        if (neighbouringMines == 0) {
+            return shape;
+        }
+
+        // margin:size = 1:5
+
+        // Text have very weard position handling and font size so numbers are what fits most, no reasonable ratio calcs are possible
+        TextBlock number = new TextBlock(Integer.toString(neighbouringMines), x + (size / 5), (int)(y + size * 0.85));
+        number.changeColor("black");
+        number.changeFont("arail", FontStyle.PLAIN, size);
+        shape.add(number);
 
         return shape;
     }
