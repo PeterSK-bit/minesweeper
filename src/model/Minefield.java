@@ -97,4 +97,8 @@ public class Minefield {
         }
         return win;
     }
+
+    public void toggleFlag(int x, int y) {
+        this.getCell(x, y).toggleFlag();
+    }
 }
