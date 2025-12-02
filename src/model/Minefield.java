@@ -89,7 +89,7 @@ public class Minefield {
         boolean win = false;
         for (List<Cell> row : this.cells ) {
             for (Cell cell : row) {
-                win =  (cell.isMine() && !(cell.isRevealed()) || !(cell.isMine() && cell.isRevealed()));
+                win = ((cell.isMine() && !(cell.isRevealed())) || (!(cell.isMine() && cell.isRevealed())));
             }
             if (win == false) {
                 break;
