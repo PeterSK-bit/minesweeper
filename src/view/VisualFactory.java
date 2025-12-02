@@ -41,7 +41,6 @@ public class VisualFactory {
         Rectangle bg = new Rectangle(x, y);
         bg.changeColor("#f53d65");
         bg.changeSize(size, size);
-        bg.makeVisible();
         shape.add(bg);
 
         // margin:size = 1:5
@@ -51,7 +50,6 @@ public class VisualFactory {
         Circle mineBody = new Circle(MINE_BODY_X, MINE_BODY_Y);
         mineBody.changeSize((int)(size * MINE_BODY_RATIO));
         mineBody.changeColor("black");
-        mineBody.makeVisible();
         shape.add(mineBody);
 
         // 12'oclock spike
