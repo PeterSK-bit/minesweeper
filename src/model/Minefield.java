@@ -84,4 +84,17 @@ public class Minefield {
             this.cells.get(i / this.width).get(i % this.width).setIsMine(cells[i]);
         }
     }
+
+    public boolean checkWin() {
+        boolean win = false;
+        for (List<Cell> row : this.cells ) {
+            for (Cell cell : row) {
+                win =  (cell.isMine() && !(cell.isRevealed()) || !(cell.isMine() && cell.isRevealed()));
+            }
+            if (win == false) {
+                break;
+            }
+        }
+        return win;
+    }
 }
