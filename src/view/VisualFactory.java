@@ -14,8 +14,22 @@ public class VisualFactory {
             throw new IllegalArgumentException("(x), (y) or (size) cannot be smaller than 0.");
         }
 
+        final double BG_RATIO = 0.9;
+
         List<Object> shape = new ArrayList<Object>();
 
+        Rectangle bg0 = new Rectangle(x, y);
+        bg0.changeColor("#b3aaaa");
+        bg0.changeSize(size, size);
+        shape.add(bg0);
+
+        final int BG1_X = (int)(x + (size * ((1 - BG_RATIO) / 2)));
+        final int BG1_Y = (int)(y + (size * ((1 - BG_RATIO) / 2)));
+
+        Rectangle bg1 = new Rectangle(BG1_X, BG1_Y);
+        bg1.changeColor("#cccccc");
+        bg1.changeSize((int)(size * BG_RATIO), (int)(size * BG_RATIO));;
+        shape.add(bg1);
         return shape;
     }
 
@@ -24,8 +38,43 @@ public class VisualFactory {
             throw new IllegalArgumentException("(x), (y) or (size) cannot be smaller than 0.");
         }
 
+        final double BG_RATIO = 0.9;
+        final double POLE_WIDTH_RATIO = 0.1;
+        final double POLE_HEIGHT_RATIO = 0.5;
+        final double BASE_WIDTH_RATIO = 0.3;
+        final double BASE_HEIGHT_RATIO = 0.1;
+        final double FLAG_WIDTH_RATIO = 0.3;
+        final double FLAG_HEIGHT_RATIO = 0.2;
+
         List<Object> shape = new ArrayList<Object>();
 
+        Rectangle bg0 = new Rectangle(x, y);
+        bg0.changeColor("#b3aaaa");
+        bg0.changeSize(size, size);
+        shape.add(bg0);
+
+        final int BG1_X = (int)(x + (size * ((1 - BG_RATIO) / 2)));
+        final int BG1_Y = (int)(y + (size * ((1 - BG_RATIO) / 2)));
+
+        Rectangle bg1 = new Rectangle(BG1_X, BG1_Y);
+        bg1.changeColor("#cccccc");
+        bg1.changeSize((int)(size * BG_RATIO), (int)(size * BG_RATIO));;
+        shape.add(bg1);
+
+        Rectangle flag = new Rectangle(x + (size / 2) - ((int)(size * FLAG_WIDTH_RATIO)), y + (size / 2) - ((int)(size * FLAG_HEIGHT_RATIO) ));
+        flag.changeSize((int)(size * FLAG_WIDTH_RATIO), (int)(size * FLAG_HEIGHT_RATIO));
+        flag.changeColor("red");
+        shape.add(flag);
+
+        Rectangle pole = new Rectangle(x + (size / 2) - ((int)(size * POLE_WIDTH_RATIO) / 2), y + (size / 2) - ((int)(size * POLE_HEIGHT_RATIO) / 2));
+        pole.changeSize((int)(size * POLE_WIDTH_RATIO), (int)(size * POLE_HEIGHT_RATIO));
+        pole.changeColor("black");
+        shape.add(pole);
+
+        Rectangle base = new Rectangle(x + (size / 2) - ((int)(size * BASE_WIDTH_RATIO) / 2), y + (size / 2) + ((int)(size * BASE_HEIGHT_RATIO * 2) ));
+        base.changeSize((int)(size * BASE_WIDTH_RATIO), (int)(size * BASE_HEIGHT_RATIO));
+        base.changeColor("black");
+        shape.add(base);
         return shape;
     }
 
@@ -77,8 +126,8 @@ public class VisualFactory {
         spike4.changeSize((int)(size * RECT_SPIKE_RATIO), (int)(size * RECT_SPIKE_RATIO));
         spike4.changeColor("black");
         shape.add(spike4);
-
         return shape;
+
     }
 
     public static List<Object> createRevealedCell(int x, int y, int size, int neighbouringMines) {
@@ -108,7 +157,7 @@ public class VisualFactory {
         number.changeColor("black");
         number.changeFont("arail", FontStyle.PLAIN, size);
         shape.add(number);
-
         return shape;
+
     }
 }
