@@ -1,12 +1,12 @@
 package model;
 
-class Cell {
+public class Cell {
     private boolean isMine;
     private boolean isRevealed;
     private boolean isFlagged;
     private int neighbouringMines;
 
-    Cell() {
+    public Cell() {
         this.isMine = false;
         this.isFlagged = false;
         this.isRevealed = false;
@@ -23,9 +23,9 @@ class Cell {
 
     public void setNeighbouringMines(int count) {
         if (count < 0 || count > 8) {
-            // TODO better handling
-            System.out.printf("Mine count %d out of the range <0;8>%n", count);
-            return;
+            throw new IllegalArgumentException(
+                    String.format("Mine count (%d) out of the range <0;8>%n", count)
+            );
         }
 
         this.neighbouringMines = count;
