@@ -101,4 +101,12 @@ public class Minefield {
     public void toggleFlag(int x, int y) {
         this.getCell(x, y).toggleFlag();
     }
+
+    public RevealResult revealCell(int x, int y) {
+        this.getCell(x, y).reveal();
+        if (this.getCell(x, y).isMine()) {
+            return RevealResult.DEAD;
+        }
+        return  RevealResult.SAFE;
+    }
 }
