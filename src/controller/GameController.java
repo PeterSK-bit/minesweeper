@@ -18,7 +18,8 @@ public class GameController {
     }
 
     public void updateTimer() {
-
+        this.timer.stop();
+        this.timer.start();
     }
 
     public void updateGameState() {
