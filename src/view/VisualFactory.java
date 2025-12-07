@@ -162,4 +162,104 @@ public class VisualFactory {
 
         return shape;
     }
+
+    public static List<VisualWrapper> createStatus(int x, int y, int size, GameState gameState) {
+        if (x < 0 || y < 0 || size < 0) {
+            throw new IllegalArgumentException("(x), (y) or (size) cannot be smaller than 0.");
+        }
+
+        List<VisualWrapper> shape = new ArrayList<VisualWrapper>();
+
+        Rectangle bg = new Rectangle(x, y);
+        bg.changeColor("#b3aaaa");
+        bg.changeSize(size, size);
+        shape.add(new VisualWrapper(bg));
+
+        Circle head = new Circle(x + 1, y + 1);
+        head.changeColor("yellow");
+        head.changeSize(size - 2);
+        shape.add(new VisualWrapper(head));
+
+        Circle eye1 = new Circle((int)(x + (size / 4)), (int)(y + (size / 4)));
+        eye1.changeColor("black");
+        eye1.changeSize((int)(size/4));
+        shape.add(new VisualWrapper(eye1));
+
+        Circle eye2 = new Circle((int)(x + (size * 0.75)), (int)(y + (size / 4)));
+        eye2.changeColor("black");
+        eye2.changeSize((int)(size/4));
+        shape.add(new VisualWrapper(eye2));
+
+        Ellipse mouthBase = new Ellipse((int)(x + (size / 4)), (int)(y + (size * 0.75)));
+        mouthBase.changeSize((int)(size / 2), (int)(size / 6));
+        mouthBase.changeColor("black");
+        shape.add(new VisualWrapper(mouthBase));
+
+
+        Ellipse mouthModifier = new Ellipse();
+        switch (gameState) {
+            case WIN:
+                mouthModifier = new Ellipse((int)(x + (size / 4)), (int)(y + (size * 0.7)));
+                mouthModifier.changeColor("yellow");
+                mouthModifier.changeSize((int)(size / 2), (int)(size / 6));
+                shape.add(new VisualWrapper(mouthModifier));
+                break;
+            case LOSE:
+                mouthModifier = new Ellipse((int)(x + (size / 4)), (int)(y + (size * 0.8)));
+                mouthModifier.changeColor("yellow");
+                mouthModifier.changeSize((int)(size / 2), (int)(size / 6));
+                shape.add(new VisualWrapper(mouthModifier));
+                break;
+            default:
+                break;
+        }
+
+        return shape;
+    }
+
+    public static List<VisualWrapper> createTimer(int x, int y, int size,  int timeElapsedSeconds) {
+        if (x < 0 || y < 0 || timeElapsedSeconds < 0) {
+            throw new IllegalArgumentException("(x), (y) or (timeElapsedSeconds) cannot be smaller than 0.");
+        }
+
+        int seconds = timeElapsedSeconds % 60;
+        int minutes = timeElapsedSeconds / 60;
+        ArrayList<VisualWrapper> shape = new ArrayList<VisualWrapper>();
+
+        Rectangle bg = new Rectangle(x, y);
+        bg.changeSize((int)(size * 2.5) + 10, size);
+        bg.changeColor("black");
+        shape.add(new VisualWrapper(bg));
+
+        TextBlock time = new TextBlock(String.format("%d:%d", minutes, seconds), x + 5, (int)(y + size * 0.85));
+        time.changeFont("arail", FontStyle.PLAIN, size);
+        time.changeColor("red");
+        shape.add(new VisualWrapper(time));
+
+        return shape;
+    }
+
+    public static List<VisualWrapper> createMinesCounter(int x, int y, int size, int minesFlagged, int minesTotal) {
+        if (x < 0 || y < 0 || size < 0) {
+            throw new IllegalArgumentException("(x), (y) or (size) cannot be smaller than 0.");
+        }
+
+        if (minesFlagged < 0 || minesTotal < 0) {
+            throw new IllegalArgumentException("(minesFlagged) or (minesTotal) cannot be smaller than 0.");
+        }
+
+        ArrayList<VisualWrapper> shape = new ArrayList<VisualWrapper>();
+
+        Rectangle bg = new Rectangle(x, y);
+        bg.changeSize((int)(size * 2.5) + 10, size);
+        bg.changeColor("black");
+        shape.add(new VisualWrapper(bg));
+
+        TextBlock time = new TextBlock(String.format("%02d/%02d", minesFlagged, minesTotal), x + 5, (int)(y + size * 0.85));
+        time.changeFont("arail", FontStyle.PLAIN, size);
+        time.changeColor("red");
+        shape.add(new VisualWrapper(time));
+
+        return shape;
+    }
 }
