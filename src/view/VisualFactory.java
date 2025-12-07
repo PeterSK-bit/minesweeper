@@ -231,7 +231,7 @@ public class VisualFactory {
         bg.changeColor("black");
         shape.add(new VisualWrapper(bg));
 
-        TextBlock time = new TextBlock(String.format("%d:%d", minutes, seconds), x + 5, (int)(y + size * 0.85));
+        TextBlock time = new TextBlock(String.format("%02d:%02d", minutes, seconds), x + 5, (int)(y + size * 0.85));
         time.changeFont("arail", FontStyle.PLAIN, size);
         time.changeColor("red");
         shape.add(new VisualWrapper(time));
