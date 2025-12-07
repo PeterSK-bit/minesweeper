@@ -77,7 +77,41 @@ public class Minefield {
         for (int i = 0; i < total; i++) {
             this.cells[i / this.width][i % this.width].setIsMine(cells[i]);
         }
+
+        this.updateNeighbours();
     }
+
+    private void updateNeighbours() {
+        int[] dx = {-1, -1, -1, 0, 0, 1, 1, 1};
+        int[] dy = {-1, 0, 1, -1, 1, -1, 0, 1};
+
+        for (int y = 0; y < this.height; y++) {
+            for (int x = 0; x < this.width; x++) {
+
+                if (this.cells[y][x].isMine()) {
+                    continue;
+                }
+
+                int count = 0;
+
+                for (int i = 0; i < 8; i++) {
+                    int nx = x + dx[i];
+                    int ny = y + dy[i];
+
+                    if (nx < 0 || ny < 0 || nx >= this.width || ny >= this.height) {
+                        continue;
+                    }
+
+                    if (this.cells[ny][nx].isMine()) {
+                        count++;
+                    }
+                }
+
+                this.cells[y][x].setNeighbouringMines(count);
+            }
+        }
+    }
+
 
     public boolean checkWin() {
         boolean win = false;
