@@ -1,30 +1,104 @@
 package view;
 
+import fri.shapesge.Rectangle;
+import model.Cell;
+import model.GameState;
 import model.Minefield;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Renderer {
-    private final int canvasWidth;
-    private final int canvasHeight;
-    private int topBarHeight;
+    private final int canvasWidth = 600;
+    private final int canvasHeight = 600;
+    private final int topBarHeight = 90;
+    private final int defaultMargin = 5;
+    private final int fieldWidth = this.canvasWidth - this.defaultMargin * 2;
+    private final int fieldHeight = this.canvasHeight - this.defaultMargin * 3 - topBarHeight;
+    private final int topBarChildrenSize = 50;
+    private final int timerX = 20;
+    private final int timerY = 22;
+    private final int gameStateX = 275;
+    private final int gameStateY = 22;
+    private final int mineCounterX = 440;
+    private final int mineCounterY = 22;
 
-    public Renderer() {
-        this.canvasWidth = 800;
-        this.canvasHeight = 900;
-        this.topBarHeight = 90;
-    }
+    public void drawDefaultBar() {
+        Rectangle bg = new Rectangle(this.defaultMargin, this.defaultMargin);
+        bg.changeColor("blue");
+        bg.changeSize(this.canvasWidth - this.defaultMargin * 2, this.topBarHeight);
+        bg.makeVisible();
 
-    public void drawBar() {
+        for (VisualWrapper v : VisualFactory.createTimer(this.timerX, this.timerY, this.topBarChildrenSize, 0)) {
+            v.makeVisible();
+        }
 
+        for (VisualWrapper v : VisualFactory.createStatus(this.gameStateX, this.gameStateY, this.topBarChildrenSize, GameState.RUNNING)) {
+            v.makeVisible();
+        }
+
+        for (VisualWrapper v : VisualFactory.createMinesCounter(this.mineCounterX, this.mineCounterY, this.topBarChildrenSize, 0, 0)) {
+            v.makeVisible();
+        }
     }
 
     public void drawMinefield(Minefield minefield) {
-        int startX = 0;
-        int startY = 100;
+        int startX = this.defaultMargin;
+        int startY = this.topBarHeight + this.defaultMargin * 2;
 
+        Rectangle bg = new Rectangle(startX, startY);
+        bg.changeSize(this.fieldWidth, this.fieldHeight);
+        bg.changeColor("red");
+        bg.makeVisible();
 
+        int cellColumns = minefield.getWidth();
+        int cellRows = minefield.getHeight();
+        int cellSize = Math.min(this.fieldWidth / cellColumns, this.fieldHeight / cellRows);
+        int realStartX = startX + (this.fieldWidth - cellColumns * cellSize) / 2;
+        int realStartY = startY + (this.fieldHeight - cellRows * cellSize) / 2;
+        Cell[][] cells = minefield.getCells();
+
+        for (int y = 0; y < cellRows; y++) {
+            for (int x = 0; x < cellColumns; x++) {
+
+                Cell temp = cells[y][x];
+                int px = realStartX + x * cellSize;
+                int py = realStartY + y * cellSize;
+
+                List<VisualWrapper> cellShape;
+
+                if (temp.isRevealed()) {
+                    cellShape = temp.isMine()
+                            ? VisualFactory.createMineCell(px, py, cellSize)
+                            : VisualFactory.createRevealedCell(px, py, cellSize, temp.getNeighbouringMines());
+                } else if (temp.isFlagged()) {
+                    cellShape = VisualFactory.createFlaggedCell(px, py, cellSize);
+                } else {
+                    cellShape = VisualFactory.createCell(px, py, cellSize);
+                }
+
+                for (VisualWrapper v : cellShape) {
+                    v.makeVisible();
+                }
+            }
+        }
     }
 
-    public void drawGame() {
+    public void updateTimer(int elapsedSeconds) {
+        for (VisualWrapper v : VisualFactory.createTimer(this.timerX, this.timerY, this.topBarChildrenSize, elapsedSeconds)) {
+            v.makeVisible();
+        }
+    }
 
+    public void updateGameState(GameState gameState) {
+        for (VisualWrapper v : VisualFactory.createStatus(this.gameStateX, this.gameStateY, this.topBarChildrenSize, gameState)) {
+            v.makeVisible();
+        }
+    }
+
+    public void updateMinesCount(int minesFlagged, int minesTotal) {
+        for (VisualWrapper v : VisualFactory.createMinesCounter(this.mineCounterX, this.mineCounterY, this.topBarChildrenSize, minesFlagged, minesTotal)) {
+            v.makeVisible();
+        }
     }
 }
