@@ -50,4 +50,13 @@ public class Cell {
     public boolean isRevealed() {
         return this.isRevealed;
     }
+
+    public Cell copy() {
+        Cell c = new Cell();
+        c.isMine = this.isMine;
+        c.isFlagged = this.isFlagged;
+        c.isRevealed = this.isRevealed;
+        c.neighbouringMines = this.neighbouringMines;
+        return c;
+    }
 }
