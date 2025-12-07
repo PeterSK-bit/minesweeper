@@ -8,30 +8,22 @@ public class Minefield {
     private static final Random random = new Random();
     private int width;
     private int height;
-    private List<List<Cell>> cells;
+    private Cell[][] cells;
 
-    public Minefield(int width, int height, List<List<Cell>>  cells) {
+    public Minefield(int width, int height) {
         if (width < 1 || height < 1) {
             throw new IllegalArgumentException("Width and height mus be greater than 0.");
         }
 
-        if (cells == null) {
-            throw new IllegalArgumentException("Cells cannot be null.");
-        }
-
-        if (cells.size() != height) {
-            throw new IllegalArgumentException("List has wrong dimensions (height mismatch).");
-        }
-
-        for (List<Cell> row : cells) {
-            if (row.size() != width) {
-                throw new IllegalArgumentException("List has wrong dimensions (row width mismatch).");
-            }
-        }
-
         this.width = width;
         this.height = height;
-        this.cells = cells;
+        this.cells = new Cell[height][width];
+
+        for (int i = 0; i < height; i++) {
+            for (int j = 0; j < width; j++) {
+                this.cells[i][j] = new Cell();
+            }
+        }
     }
 
     public int getWidth() {
@@ -42,17 +34,19 @@ public class Minefield {
         return this.height;
     }
 
-    public List<List<Cell>> getCells() {
-        List<List<Cell>> copy = new ArrayList<>();
-        for (List<Cell> row : this.cells) {
-            copy.add(new ArrayList<>(row));
+    public Cell[][] getCells() {
+        Cell[][] copy = new Cell[this.height][this.width];
+        for (int y = 0; y < this.height; y++) {
+            for (int x = 0; x < this.width; x++) {
+                copy[y][x] = this.cells[y][x].copy();
+            }
         }
 
         return copy;
     }
 
     public Cell getCell(int row, int col) {
-        return  this.cells.get(row).get(col);
+        return  this.cells[row][col];
     }
 
     public void generateMines(int count) {
@@ -81,13 +75,13 @@ public class Minefield {
         }
 
         for (int i = 0; i < total; i++) {
-            this.cells.get(i / this.width).get(i % this.width).setIsMine(cells[i]);
+            this.cells[i / this.width][i % this.width].setIsMine(cells[i]);
         }
     }
 
     public boolean checkWin() {
         boolean win = false;
-        for (List<Cell> row : this.cells ) {
+        for (Cell[] row : this.cells ) {
             for (Cell cell : row) {
                 win = ((cell.isMine() && !(cell.isRevealed())) || (!(cell.isMine() && cell.isRevealed())));
             }
