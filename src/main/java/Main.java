@@ -1,5 +1,7 @@
 package main.java;
 
+import controller.GameController;
+
 public class Main {
 
     public static void main(String[] args) {
@@ -7,6 +9,6 @@ public class Main {
     }
 
     private void run() {
-
+        GameController gameController = new GameController();
     }
 }
