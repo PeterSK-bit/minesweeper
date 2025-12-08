@@ -8,6 +8,11 @@ import model.Minefield;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Handles rendering of the Minesweeper game board, top bar, and individual cells.
+ * Uses {@link VisualFactory} to generate visual elements and {@link VisualWrapper}
+ * for consistent visibility control.
+ */
 public class Renderer {
     private final int canvasWidth = 600;
     private final int canvasHeight = 600;
@@ -23,6 +28,9 @@ public class Renderer {
     private final int mineCounterX = 440;
     private final int mineCounterY = 22;
 
+    /**
+     * Draws the default top bar including timer, game status, and mines counter.
+     */
     public void drawDefaultBar() {
         Rectangle bg = new Rectangle(this.defaultMargin, this.defaultMargin);
         bg.changeColor("blue");
@@ -42,6 +50,12 @@ public class Renderer {
         }
     }
 
+    /**
+     * Draws the full minefield with all cells according to their state.
+     *
+     * @param minefield the minefield to draw
+     * @return an array of three integers: { startX, startY, cellSize } used for layout
+     */
     public int[] drawMinefield(Minefield minefield) {
         int startX = this.defaultMargin;
         int startY = this.topBarHeight + this.defaultMargin * 2;
@@ -86,24 +100,48 @@ public class Renderer {
         return new int[] { realStartX, realStartY, cellSize };
     }
 
+    /**
+     * Updates the visual timer display.
+     *
+     * @param elapsedSeconds elapsed time in seconds
+     */
     public void updateTimer(int elapsedSeconds) {
         for (VisualWrapper v : VisualFactory.createTimer(this.timerX, this.timerY, this.topBarChildrenSize, elapsedSeconds)) {
             v.makeVisible();
         }
     }
 
+    /**
+     * Updates the visual representation of the game state (face).
+     *
+     * @param gameState the current game state
+     */
     public void updateGameState(GameState gameState) {
         for (VisualWrapper v : VisualFactory.createStatus(this.gameStateX, this.gameStateY, this.topBarChildrenSize, gameState)) {
             v.makeVisible();
         }
     }
 
+    /**
+     * Updates the visual mines counter.
+     *
+     * @param minesFlagged number of mines flagged
+     * @param minesTotal   total number of mines
+     */
     public void updateMinesCount(int minesFlagged, int minesTotal) {
         for (VisualWrapper v : VisualFactory.createMinesCounter(this.mineCounterX, this.mineCounterY, this.topBarChildrenSize, minesFlagged, minesTotal)) {
             v.makeVisible();
         }
     }
 
+    /**
+     * Updates the visual representation of a single cell.
+     *
+     * @param x    x-coordinate of the cell on the canvas
+     * @param y    y-coordinate of the cell on the canvas
+     * @param size size of the cell in pixels
+     * @param cell the cell state to render
+     */
     public void updateCell(int x, int y, int size, Cell cell) {
         List<VisualWrapper> cellShape;
 
