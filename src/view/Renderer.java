@@ -42,7 +42,7 @@ public class Renderer {
         }
     }
 
-    public void drawMinefield(Minefield minefield) {
+    public int[] drawMinefield(Minefield minefield) {
         int startX = this.defaultMargin;
         int startY = this.topBarHeight + this.defaultMargin * 2;
 
@@ -82,6 +82,8 @@ public class Renderer {
                 }
             }
         }
+
+        return new int[] { realStartX, realStartY, cellSize };
     }
 
     public void updateTimer(int elapsedSeconds) {
@@ -98,6 +100,24 @@ public class Renderer {
 
     public void updateMinesCount(int minesFlagged, int minesTotal) {
         for (VisualWrapper v : VisualFactory.createMinesCounter(this.mineCounterX, this.mineCounterY, this.topBarChildrenSize, minesFlagged, minesTotal)) {
+            v.makeVisible();
+        }
+    }
+
+    public void updateCell(int x, int y, int size, Cell cell) {
+        List<VisualWrapper> cellShape;
+
+        if (cell.isRevealed()) {
+            cellShape = cell.isMine()
+                    ? VisualFactory.createMineCell(x, y, size)
+                    : VisualFactory.createRevealedCell(x, y, size, cell.getNeighbouringMines());
+        } else if (cell.isFlagged()) {
+            cellShape = VisualFactory.createFlaggedCell(x, y, size);
+        } else {
+            cellShape = VisualFactory.createCell(x, y, size);
+        }
+
+        for (VisualWrapper v : cellShape) {
             v.makeVisible();
         }
     }
