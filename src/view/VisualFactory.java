@@ -8,7 +8,21 @@ import java.util.ArrayList;
 
 import java.util.List;
 
+/**
+ * Factory class for creating visual representations of game elements using ShapesGE library.
+ * All returned objects are wrapped in {@link VisualWrapper} for uniform handling.
+ */
 public class VisualFactory {
+
+    /**
+     * Creates the visual representation of a basic unrevealed cell.
+     *
+     * @param x    x-coordinate of the cell
+     * @param y    y-coordinate of the cell
+     * @param size size of the cell in pixels
+     * @return a list of {@link VisualWrapper} representing the cell
+     * @throws IllegalArgumentException if x, y, or size is negative
+     */
     public static List<VisualWrapper> createCell(int x, int y, int size) {
         if (x < 0 || y < 0 || size < 0) {
             throw new IllegalArgumentException("(x), (y) or (size) cannot be smaller than 0.");
@@ -34,6 +48,15 @@ public class VisualFactory {
         return shape;
     }
 
+    /**
+     * Creates the visual representation of a flagged cell.
+     *
+     * @param x    x-coordinate of the cell
+     * @param y    y-coordinate of the cell
+     * @param size size of the cell in pixels
+     * @return a list of {@link VisualWrapper} representing the flagged cell
+     * @throws IllegalArgumentException if x, y, or size is negative
+     */
     public static List<VisualWrapper> createFlaggedCell(int x, int y, int size) {
         if (x < 0 || y < 0 || size < 0) {
             throw new IllegalArgumentException("(x), (y) or (size) cannot be smaller than 0.");
@@ -80,6 +103,15 @@ public class VisualFactory {
         return shape;
     }
 
+    /**
+     * Creates the visual representation of a mine cell.
+     *
+     * @param x    x-coordinate of the cell
+     * @param y    y-coordinate of the cell
+     * @param size size of the cell in pixels
+     * @return a list of {@link VisualWrapper} representing the mine cell
+     * @throws IllegalArgumentException if x, y, or size is negative
+     */
     public static List<VisualWrapper> createMineCell(int x, int y, int size) {
         if (x < 0 || y < 0 || size < 0) {
             throw new IllegalArgumentException("(x), (y) or (size) cannot be smaller than 0.");
@@ -132,6 +164,17 @@ public class VisualFactory {
         return shape;
     }
 
+    /**
+     * Creates the visual representation of a revealed cell, optionally showing the number
+     * of neighbouring mines.
+     *
+     * @param x                x-coordinate of the cell
+     * @param y                y-coordinate of the cell
+     * @param size             size of the cell in pixels
+     * @param neighbouringMines number of mines around the cell (0–8)
+     * @return a list of {@link VisualWrapper} representing the revealed cell
+     * @throws IllegalArgumentException if x, y, size < 0 or neighbouringMines is not in 0–8
+     */
     public static List<VisualWrapper> createRevealedCell(int x, int y, int size, int neighbouringMines) {
         if (x < 0 || y < 0 || size < 0) {
             throw new IllegalArgumentException("(x), (y) or (size) cannot be smaller than 0.");
@@ -163,6 +206,16 @@ public class VisualFactory {
         return shape;
     }
 
+    /**
+     * Creates a visual representation of the game status (face) according to {@link GameState}.
+     *
+     * @param x         x-coordinate
+     * @param y         y-coordinate
+     * @param size      size of the face
+     * @param gameState current game state
+     * @return a list of {@link VisualWrapper} representing the status face
+     * @throws IllegalArgumentException if x, y, or size is negative
+     */
     public static List<VisualWrapper> createStatus(int x, int y, int size, GameState gameState) {
         if (x < 0 || y < 0 || size < 0) {
             throw new IllegalArgumentException("(x), (y) or (size) cannot be smaller than 0.");
@@ -217,6 +270,16 @@ public class VisualFactory {
         return shape;
     }
 
+    /**
+     * Creates a visual timer showing elapsed time in MM:SS format.
+     *
+     * @param x                  x-coordinate
+     * @param y                  y-coordinate
+     * @param size               height of the timer display
+     * @param timeElapsedSeconds elapsed time in seconds
+     * @return a list of {@link VisualWrapper} representing the timer
+     * @throws IllegalArgumentException if x, y, or timeElapsedSeconds is negative
+     */
     public static List<VisualWrapper> createTimer(int x, int y, int size,  int timeElapsedSeconds) {
         if (x < 0 || y < 0 || timeElapsedSeconds < 0) {
             throw new IllegalArgumentException("(x), (y) or (timeElapsedSeconds) cannot be smaller than 0.");
@@ -239,6 +302,17 @@ public class VisualFactory {
         return shape;
     }
 
+    /**
+     * Creates a visual counter showing the number of flagged mines versus total mines.
+     *
+     * @param x           x-coordinate
+     * @param y           y-coordinate
+     * @param size        height of the counter display
+     * @param minesFlagged number of currently flagged mines
+     * @param minesTotal   total number of mines
+     * @return a list of {@link VisualWrapper} representing the mines counter
+     * @throws IllegalArgumentException if x, y, size, minesFlagged, or minesTotal are negative
+     */
     public static List<VisualWrapper> createMinesCounter(int x, int y, int size, int minesFlagged, int minesTotal) {
         if (x < 0 || y < 0 || size < 0) {
             throw new IllegalArgumentException("(x), (y) or (size) cannot be smaller than 0.");
