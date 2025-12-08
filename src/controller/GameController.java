@@ -4,6 +4,11 @@ import fri.shapesge.Manager;
 import model.*;
 import view.*;
 
+/**
+ * Controls the Minesweeper game logic and coordinates interactions between
+ * the model ({@link Minefield}, {@link Cell}, {@link Timer}) and the view ({@link Renderer}).
+ * Handles user input, game state updates, and rendering of game elements.
+ */
 public class GameController {
     private Minefield minefield;
     private Timer timer = new Timer();
@@ -19,6 +24,9 @@ public class GameController {
 
     private int flaggedCells = 0;
 
+    /**
+     * Initializes the game controller, sets up the manager, and starts a new game.
+     */
     public GameController() {
         this.manager = new Manager();
         manager.manageObject(this);
@@ -26,6 +34,13 @@ public class GameController {
         this.resetGame();
     }
 
+    /**
+     * Translates canvas coordinates to minefield cell indices.
+     *
+     * @param x x-coordinate on canvas
+     * @param y y-coordinate on canvas
+     * @return integer array {xIndex, yIndex} or null if click is out of bounds
+     */
     private int[] translateClick(int x, int y) {
         if (x < this.minefieldInfo[0] || y < this.minefieldInfo[1]) {
             return null;
@@ -41,6 +56,14 @@ public class GameController {
         return new int[] {xIndex, yIndex};
     }
 
+    /**
+     * Handles left-click input on the canvas.
+     * Reveals the clicked cell and triggers game logic such as mine generation
+     * on first click, checking for death or win conditions.
+     *
+     * @param x x-coordinate on canvas
+     * @param y y-coordinate on canvas
+     */
     public void leftClick(int x, int y) {
         int[] arr = this.translateClick(x, y);
 
@@ -74,6 +97,13 @@ public class GameController {
         }
     }
 
+    /**
+     * Handles right-click input on the canvas.
+     * Toggles a flag on the clicked cell and updates the mines counter.
+     *
+     * @param x x-coordinate on canvas
+     * @param y y-coordinate on canvas
+     */
     public void rightClick(int x, int y) {
         int[] arr = this.translateClick(x, y);
 
@@ -101,6 +131,9 @@ public class GameController {
         }
     }
 
+    /**
+     * Resets the game state, timer, minefield, and renderer.
+     */
     public void resetGame() {
         System.out.printf("R -> reset game%n");
         this.timer.reset();
@@ -112,21 +145,31 @@ public class GameController {
         this.flaggedCells = 0;
     }
 
+    /**
+     * Updates the visual timer display.
+     * Should be called periodically during a running game.
+     */
     public void updateTimer() {
         if (this.gameState == GameState.RUNNING) {
             this.renderer.updateTimer(this.timer.getElapsedTime());
         }
     }
 
+    /**
+     * Marks the game as won, updates the renderer, and stops the timer.
+     */
     private void win() {
         this.gameState = GameState.WIN;
         this.renderer.updateGameState(this.gameState);
         this.timer.stop();
     }
 
+    /**
+     * Marks the game as lost, updates the renderer, and stops the timer.
+     */
     private void lose() {
         this.gameState = GameState.LOSE;
         this.renderer.updateGameState(this.gameState);
-        this.timer.start();
+        this.timer.stop();
     }
 }
