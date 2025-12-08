@@ -45,16 +45,16 @@ public class Minefield {
         return copy;
     }
 
-    public Cell getCell(int row, int col) {
-        return  this.cells[row][col];
+    public Cell getCell(int x, int y) {
+        return  this.cells[y][x];
     }
 
-    public void generateMines(int count) {
+    public void generateMines(int count, int forbiddenIndex) {
         if (count < 0) {
             throw new IllegalArgumentException("Mine count cannot be smaller than 0.");
         }
 
-        int total = this.width * this.height;
+        int total = this.width * this.height - 1;
 
         if (count > total) {
             throw new IllegalArgumentException(String.format("Mine count (%d) exceeds available cells (%d).", count, total));
@@ -74,8 +74,13 @@ public class Minefield {
             cells[j] = temp;
         }
 
+        int src = 0;
         for (int i = 0; i < total; i++) {
-            this.cells[i / this.width][i % this.width].setIsMine(cells[i]);
+            if (i == forbiddenIndex) {
+                this.cells[i / width][i % width].setIsMine(false);
+            } else {
+                this.cells[i / width][i % width].setIsMine(cells[src++]);
+            }
         }
 
         this.updateNeighbours();
@@ -114,27 +119,40 @@ public class Minefield {
 
 
     public boolean checkWin() {
-        boolean win = false;
         for (Cell[] row : this.cells ) {
             for (Cell cell : row) {
-                win = ((cell.isMine() && !(cell.isRevealed())) || (!(cell.isMine() && cell.isRevealed())));
-            }
-            if (win == false) {
-                break;
+                if (!cell.isMine() && !cell.isRevealed()) {
+                    return false;
+                }
             }
         }
-        return win;
+        return true;
     }
 
     public void toggleFlag(int x, int y) {
-        this.getCell(x, y).toggleFlag();
+        this.cells[y][x].toggleFlag();
     }
 
     public RevealResult revealCell(int x, int y) {
-        this.getCell(x, y).reveal();
-        if (this.getCell(x, y).isMine()) {
+        this.cells[y][x].reveal();
+        if (this.cells[y][x].isMine()) {
             return RevealResult.DEAD;
         }
-        return  RevealResult.SAFE;
+
+        if (this.cells[y][x].getNeighbouringMines() == 0) {
+            int[] dx = {-1, -1, -1, 0, 0, 1, 1, 1};
+            int[] dy = {-1, 0, 1, -1, 1, -1, 0, 1};
+
+            for (int i = 0; i < 8; i++) {
+                int nX = x + dx[i];
+                int nY = y + dy[i];
+
+                if (nX >= 0 && nX < this.width && nY >= 0 && nY < this.height && !this.cells[nY][nX].isRevealed()) {
+                    this.revealCell(nX, nY);
+                }
+            }
+        }
+
+        return RevealResult.SAFE;
     }
 }
