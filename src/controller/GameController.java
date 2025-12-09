@@ -80,11 +80,7 @@ public class GameController {
                 timer.start();
                 this.renderer.updateMinesCount(this.flaggedCells, this.numberOfMines);
                 this.minefield.generateMines(this.numberOfMines, arr[0] + arr[1] * this.minefield.getWidth());
-            }
-
-            if (target.isFlagged()) {
-                this.flaggedCells --;
-                this.renderer.updateMinesCount(this.flaggedCells, this.numberOfMines);
+                System.out.println(this.minefield.countMines());
             }
 
             if (this.minefield.revealCell(arr[0], arr[1]) == RevealResult.DEAD) {
@@ -93,6 +89,8 @@ public class GameController {
                 this.win();
             }
 
+            this.flaggedCells = this.minefield.getNumberOfFlaggedCells();
+            this.renderer.updateMinesCount(this.flaggedCells, this.numberOfMines);
             this.renderer.drawMinefield(this.minefield);
         }
     }
