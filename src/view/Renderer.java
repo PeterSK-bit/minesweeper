@@ -16,7 +16,7 @@ import java.util.List;
 public class Renderer {
     private final int canvasWidth = 600;
     private final int canvasHeight = 600;
-    private final int topBarHeight = 90;
+    private final int topBarHeight = 95;
     private final int defaultMargin = 5;
     private final int fieldWidth = this.canvasWidth - this.defaultMargin * 2;
     private final int fieldHeight = this.canvasHeight - this.defaultMargin * 3 - topBarHeight;
@@ -32,9 +32,9 @@ public class Renderer {
      * Draws the default top bar including timer, game status, and mines counter.
      */
     public void drawDefaultBar() {
-        Rectangle bg = new Rectangle(this.defaultMargin, this.defaultMargin);
-        bg.changeColor("blue");
-        bg.changeSize(this.canvasWidth - this.defaultMargin * 2, this.topBarHeight);
+        Rectangle bg = new Rectangle(0, 0);
+        bg.changeColor("#1c1c1c");
+        bg.changeSize(this.canvasWidth, this.topBarHeight);
         bg.makeVisible();
 
         for (VisualWrapper v : VisualFactory.createTimer(this.timerX, this.timerY, this.topBarChildrenSize, 0)) {
@@ -62,7 +62,7 @@ public class Renderer {
 
         Rectangle bg = new Rectangle(startX, startY);
         bg.changeSize(this.fieldWidth, this.fieldHeight);
-        bg.changeColor("red");
+        bg.changeColor("#2c2c2c");
         bg.makeVisible();
 
         int cellColumns = minefield.getWidth();

@@ -200,7 +200,7 @@ public class VisualFactory {
         // Text have very weard position handling and font size so numbers are what fits most, no reasonable ratio calcs are possible
         TextBlock number = new TextBlock(Integer.toString(neighbouringMines), x + (size / 5), (int)(y + size * 0.85));
         number.changeColor("black");
-        number.changeFont("arail", FontStyle.PLAIN, size);
+        number.changeFont("roboto", FontStyle.PLAIN, size);
         shape.add(new VisualWrapper(number));
 
         return shape;
@@ -224,7 +224,7 @@ public class VisualFactory {
         List<VisualWrapper> shape = new ArrayList<VisualWrapper>();
 
         Rectangle bg = new Rectangle(x, y);
-        bg.changeColor("#b3aaaa");
+        bg.changeColor("#1c1c1c");
         bg.changeSize(size, size);
         shape.add(new VisualWrapper(bg));
 
