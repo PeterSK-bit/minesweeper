@@ -93,20 +93,20 @@ public class Minefield {
             throw new IllegalArgumentException("Mine count cannot be smaller than 0.");
         }
 
-        int total = this.width * this.height - 1;
+        int total = this.width * this.height;
 
         if (count > total) {
             throw new IllegalArgumentException(String.format("Mine count (%d) exceeds available cells (%d).", count, total));
         }
 
         // Fisher–Yates shuffle on a flattened list
-        boolean[] cells = new boolean[total];
+        boolean[] cells = new boolean[total - 1];
 
         for (int i = 0; i < count; i ++) {
             cells[i] = true;
         }
 
-        for (int i = total - 1; i > 0; i--) {
+        for (int i = total - 2; i > 0; i--) {
             int j = random.nextInt(i + 1);
             boolean temp = cells[i];
             cells[i] = cells[j];
@@ -216,5 +216,33 @@ public class Minefield {
         }
 
         return RevealResult.SAFE;
+    }
+
+    public int getNumberOfFlaggedCells() {
+        int c = 0;
+
+        for (Cell[] line : this.cells) {
+            for (Cell cell : line) {
+                if (cell.isFlagged() && !cell.isRevealed()) {
+                    c++;
+                }
+            }
+        }
+
+        return c;
+    }
+
+    public int countMines() {
+        int c = 0;
+
+        for (Cell[] line : this.cells) {
+            for (Cell cell : line) {
+                if (cell.isMine()) {
+                    c++;
+                }
+            }
+        }
+
+        return c;
     }
 }
